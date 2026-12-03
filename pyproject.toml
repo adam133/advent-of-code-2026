@@ -8,6 +8,7 @@ dependencies = []
 
 [project.scripts]
 d1 = "d1.main:main"
+d2 = "d2.main:main"
 
 [dependency-groups]
 dev = [
