@@ -1,0 +1,41 @@
+[project]
+name = "aoc-2026"
+version = "0.1.0"
+description = "Advent of code 2026, python 3.15 and strict uv and ty enforcement."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.0",
+    "ty>=1.0.0",
+]
+
+[tool.ruff]
+# Automatically infers target-version = "py315" from requires-python
+# Keeps default line-length = 88 and default formatting rules
+
+[tool.ruff.lint]
+# Keeps Ruff's curated defaults (E, F) and adds minimal, high-value strictness:
+# - I: isort (import sorting)
+# - UP: pyupgrade (enforces modern Python 3.15 syntax)
+# - B: flake8-bugbear (catches likely bugs and design issues)
+# - ANN: flake8-annotations (enforces type annotations on functions, which ty leaves to Ruff)
+extend-select = ["I", "UP", "B", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+# Relax missing return/parameter annotation checks in tests
+"tests/**/*.py" = ["ANN"]
+
+[tool.ty.rules]
+# Promotes all ty rules—including optional/strict checks—to hard errors
+all = "error"
+
+[tool.ty.analysis]
+# Opt into stricter type narrowing on generic checks (e.g., isinstance(x, list))
+strict-generic-narrowing = true
+
+[tool.ty.terminal]
+# Ensures any remaining warnings also fail CI with exit code 1 (default is true)
+error-on-warning = true
